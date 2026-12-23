@@ -30,3 +30,14 @@ const now=new Date(), key='keyflow-v1';
 let data={base:40,aim:100,date:dayString(new Date(now.getFullYear(),now.getMonth()+1,0)),strict:true,keys:true,sound:false,duration:30,mode:'adaptive',profile:{},history:[]};
 try{Object.assign(data,JSON.parse(localStorage.getItem(key)||'{}'))}catch{$('storageNotice').hidden=false}
 function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{$('storageNotice').hidden=false}}
+function goal(){
+ let recent=data.history.slice(-5);
+ let speed=recent.length?Math.round(recent.reduce((a,b)=>a+b.wpm,0)/recent.length):data.base;
+ $('target').textContent=data.aim+' WPM';
+ $('current').textContent=speed+' WPM';
+ $('current').title=recent.length?'Average of your last '+recent.length+' rounds':'Starting speed';
+ $('fill').style.width=Math.min(100,speed/data.aim*100)+'%';
+ let days=Math.round((Date.parse(data.date)-Date.parse(dayString(new Date())))/86400000);
+ $('remaining').textContent=speed>=data.aim?'Goal reached':days<0?'Goal date passed':days===0?'Last day':days+' day'+(days===1?'':'s')+' left';
+ $('deadline').title='Goal date · '+data.date;
+}
