@@ -110,3 +110,17 @@ th,td{padding:10px 0;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:500}
 th:first-child,td:first-child{text-align:left}
 tr:last-child td{border:none}
+dialog{width:min(92%,460px);padding:26px;color:var(--white)}
+dialog::backdrop{background:#07080bd1;backdrop-filter:blur(5px)}
+.heading{justify-content:space-between;margin-bottom:14px}
+.fields{gap:16px}
+label{display:block;flex:1;margin:8px 0 16px}
+input:not([type=checkbox]){display:block;color-scheme:dark;width:100%;border-radius:8px;background:var(--bg);border:1px solid #363840;padding:10px;margin-top:6px;min-width:0}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--gold);flex:none}
+.check{display:flex;gap:10px;align-items:flex-start}
+small{font-size:.875rem;display:block;margin:2px 0}
+dialog .primary{width:100%;margin-top:6px}
+#tips p,#tips ol{margin:1rem 0}
+#tips ol{padding-left:22px}
+li+li{margin-top:8px}
+kbd{display:inline;padding:2px 6px;font-size:.86rem}
