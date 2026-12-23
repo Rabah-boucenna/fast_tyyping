@@ -92,3 +92,9 @@ h3{font-size:1.08rem;font-weight:650}
 .chips{flex-wrap:wrap;gap:10px;margin:12px 0}
 .chip{border-radius:7px;padding:4px 10px;background:#ffffff0a;border:1px solid #ffffff0d;font-family:var(--mono);color:var(--gold)}
 .chip small{display:inline;font:400 .875rem DM}
+.buttons{margin-top:20px;gap:12px;flex-wrap:wrap}
+.primary,.secondary{padding:.69rem 1.18rem;font-weight:650;font-size:.96rem}
+.primary{background:var(--gold);color:#191915}
+.primary:hover{background:#ffdb83;color:#161615}
+.secondary{background:#31333c;color:var(--white)}
+.secondary:hover{background:#43464f}
