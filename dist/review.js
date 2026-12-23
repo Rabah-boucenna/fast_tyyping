@@ -84,3 +84,11 @@ $('preferences').onsubmit=e=>{
  data.strict=$('strict').checked;data.keys=$('keys').checked;
  save();goal();guide();if(inProgress)historyPage();$('prefs').close();
 };
+$('how').onclick=()=>{pause();$('tips').showModal()};
+for(let dialog of document.querySelectorAll('dialog')){
+ dialog.querySelector('.close').onclick=()=>dialog.close();
+ dialog.addEventListener('close',()=>{resume();resumeTyping()});
+ dialog.addEventListener('click',e=>{if(e.target===dialog&&!(e.clientX>=dialog.getBoundingClientRect().left&&e.clientX<=dialog.getBoundingClientRect().right&&e.clientY>=dialog.getBoundingClientRect().top&&e.clientY<=dialog.getBoundingClientRect().bottom))dialog.close()});
+}
+window.addEventListener('resize',()=>{if(inProgress)historyPage()});
+goal();sound();startRound([],data.history.length===0);focusMode(false);save();
