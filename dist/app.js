@@ -127,3 +127,9 @@ function position(){
  const word=current.parentNode.textContent.trim();
  if($('readword').textContent!==word)$('readword').textContent=word;
 }
+function hint(){
+ let focus=drill.length?drill:Training.rank(data.profile).slice(0,3);
+ let msg=!start?'Start typing to begin':data.mode==='adaptive'&&focus.length?'Practicing '+focus.join(' · '):'Keep a steady rhythm';
+ if(drill.length&&!start)msg='Practice '+drill.map(label).join(' · ')+' — start typing to begin';
+ $('hint').innerHTML=icon(!start?'keyboard':'shine');$('hint').append(msg);
+}
