@@ -65,4 +65,17 @@
   </div>
   <section id="history" hidden></section>
 </main>
+<dialog id="prefs">
+  <form id="preferences">
+    <div class="heading"><h2>Settings</h2><button type="button" class="icon close" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div class="fields">
+      <label>Starting WPM<input id="base" type="number" min="1" max="400" required></label>
+      <label>Goal WPM<input id="aim" type="number" min="1" max="400" required></label>
+    </div>
+    <label>Goal date<input id="date" type="date" required></label>
+    <label class="check"><input id="strict" type="checkbox"><span>Require correct keys<small>Stay on the current letter until you type it correctly.</small></span></label>
+    <label class="check"><input id="keys" type="checkbox"><span>Show keyboard guide<small>US QWERTY layout with finger hints.</small></span></label>
+    <button type="submit" class="primary">Save settings</button>
+  </form>
+</dialog>
 </body></html>
