@@ -71,4 +71,15 @@ function generate(mode,profile,focus=[],fresh=false){
 function metrics(correct,attempts,hits,seconds){
  return {wpm:seconds>0?Math.round(correct*12/seconds):0,acc:attempts?Math.round(hits*1000/attempts)/10:100};
 }
+function record(profile,errors,text,pos,ok){
+ const ch=text[pos].toLowerCase(),prev=(text[pos-1]||'').toLowerCase();
+ const keys=[ch];
+ if(/[a-z]/.test(ch)&&/[a-z]/.test(prev))keys.push(prev+ch);
+ for(let k of keys){
+   learn(profile,k,ok);
+   if(!ok)errors[k]=(errors[k]||0)+1;
+ }
+}
+return {rank,generate,metrics,record};
 })();
+if(typeof module!=='undefined')module.exports=Training;
