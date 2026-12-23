@@ -36,3 +36,22 @@ function pine(x,y,h,c){
  rect(x-w,y-h+i,2*w+1,1,c);if(rand()<.55)put(x+w+1,y-h+i+1,c);if(rand()<.55)put(x-w-1,y-h+i+1,c)
  }
 }
+function ridge(points,base,light,trees=0,rough=1){
+ let heights=[],noise=0;
+ for(let x=0;x<W;x++){
+ noise=noise*.7+rand()*1.65-.825;let h=Math.round(interp(points,x)+noise*rough);
+ heights.push(h);rect(x,h,1,H-h,base);
+ }
+ for(let x=1;x<W-1;x++){
+ let y=heights[x],dir=x<sun?1:-1;
+ let edge=(heights[x+dir*4]||y)-y;
+ if(edge>0)for(let j=0;j<edge*2+rand()*4;j++){
+ let dx=Math.round(x-j*dir*.44+rand()*1.3);
+ if(y+j>=heights[dx])put(dx,y+j,j<edge+1?light:mix(base,light,.42));
+ }
+ if(trees&&rand()<.48)pine(x,y+1,rand()*trees+2,base)
+ }
+}
+ridge([[0,31],[240,50],[274,35],[312,55],[340,45],[366,57],[378,53],[392,57],[433,43],[445,52],[480,44],[540,35]],'b5685d','f69a54');
+ridge([[0,36],[222,41],[243,49],[290,28],[305,44],[314,41],[338,55],[356,57],[375,64],[413,54],[445,49],[463,51],[490,49],[540,32]],'77465a','dc7952');
+ridge([[0,32],[219,30],[269,53],[288,49],[309,58],[338,62],[368,70],[403,62],[423,61],[455,51],[491,52],[540,27]],'50344b','9f5759',2,.5);
