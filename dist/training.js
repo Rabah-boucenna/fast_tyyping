@@ -33,4 +33,11 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 function rank(profile){
  return Object.keys(profile).filter(k=>profile[k]>.36).sort((a,b)=>profile[b]-profile[a]);
 }
+function learn(profile,key,correct){
+ if(!/^[a-z]{1,2}$/.test(key))return;
+ const n=profile[key]||0;
+ if(!correct)profile[key]=Math.min(12,n+(key.length===2?2:1.5));
+ else if(n>.36)profile[key]=n*.84;
+ else delete profile[key];
+}
 })();
