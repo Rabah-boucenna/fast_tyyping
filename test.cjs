@@ -8,3 +8,11 @@ record(profile,errors,'course',2,false);
 record(profile,errors,'course',2,true);
 assert.deepEqual(rank(profile),['ou','u']);
 assert.deepEqual(errors,{u:1,ou:1});
+for(let k=0;k<50;k++){
+  const drill=generate('adaptive',profile).split(' ');
+  assert.ok(drill[0].includes('ou'));
+  assert.ok(drill.filter(w=>w.includes('ou')).length>120);
+  assert.ok(generate('adaptive',{},['th']).split(' ')[0].includes('th'));
+  assert.ok(generate('adaptive',{},[' ']).split(' ')[0].length<=3);
+  assert.ok(generate('quotes',{},['?']).split('.')[0].includes('?'));
+}
