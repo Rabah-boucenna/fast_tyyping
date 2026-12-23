@@ -124,3 +124,37 @@ dialog .primary{width:100%;margin-top:6px}
 #tips ol{padding-left:22px}
 li+li{margin-top:8px}
 kbd{display:inline;padding:2px 6px;font-size:.86rem}
+@media(max-width:900px){
+ #goal{--width:40%;background-size:925px 100%;background-position:left 53% center;background-image:linear-gradient(90deg,#1b1e27 8%,#1b1e27ab 35%,transparent 60%),url(summit.png)}
+ .metrics>div:not(.actions){padding:0 1rem}
+ .metrics>div:first-child{padding-left:0}
+ .options button{padding:0 10px}
+ #times button{padding:0 .64rem}
+}
+@media(max-width:700px){
+ .wrap{width:92%}
+ .top{height:62px}
+ #brand{font-size:1.22rem;gap:.34rem}
+ #brand img{width:27px}
+ .actions{gap:2px}
+ nav{gap:18px;position:static;transform:none;height:100%}
+ nav button{font-size:.9rem}
+ nav svg,#times>svg{display:none}
+ main.wrap{padding:18px 0}
+ #goal{height:140px;--width:min(59%,260px);background-size:100% 100%,760px 100%;background-position:0,78% center;padding-left:5%;background-image:linear-gradient(90deg,#1b1e27 3%,#1b1e27df 38%,#1b1e2722 73%,transparent),url(summit.png)}
+ .config{margin:16px 0 12px;flex-wrap:wrap;gap:8px}
+ .options button{font-size:.9rem;padding:0 9px;gap:6px}
+ .options svg{width:17px}
+ #times button{min-height:32px;font-size:.875rem;padding:0 .51rem}
+ .metrics>div:not(.actions){padding:0 .8rem;gap:4px}
+ .metrics>div:first-child{padding-left:0;gap:0}
+ .metrics b,.metrics #clock,.metrics>div:first-child span{font-size:1.08rem}
+ .metrics #accuracy+span{display:none}
+ #viewport{font-size:1.28rem;height:4lh}
+ .panel{padding:16px 4%}
+ #writer{margin:18px -3px}
+ .key{font-size:.89rem;border-radius:6px}
+ .key.home:after{bottom:5px;width:10px}
+ #guide{margin-top:24px}
+ .stats span,table{font-size:.85rem}
+}
