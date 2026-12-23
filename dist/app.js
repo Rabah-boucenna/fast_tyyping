@@ -54,3 +54,8 @@ function tick(good=true){
 }
 function sound(){iconButton($('sound'),data.sound?'sound':'mute',data.sound?'Mute key sounds':'Enable key sounds')}
 $('sound').onclick=()=>{data.sound=!data.sound;sound();save();tick();resumeTyping()};
+let text,letters,round,clockId,focused=false,inProgress=false,drill=[],start=0,visibleOffset=0;
+const entry=$('entry'),promptEl=$('prompt');
+const fingers=['Left pinky','Left ring finger','Left middle finger','Left index finger','Right index finger','Right middle finger','Right ring finger','Right pinky'];
+const groups=['qaz','wsx','edc','rfvtgb','yhnujm','ik,','ol.',"p;'/"];
+const keys={};
