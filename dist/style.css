@@ -39,3 +39,6 @@ h1 span,#current b,.gold{color:var(--gold)}
 .options{gap:.21rem}
 .options button{font-size:.96rem;min-height:40px;padding:0 16px}
 .options button[aria-pressed=true]{color:var(--gold);background:#ffca5817}
+#times{gap:.2rem}
+#times>svg{color:var(--muted);margin-right:.47rem}
+#times button{padding:0 .86rem;min-height:36px}
