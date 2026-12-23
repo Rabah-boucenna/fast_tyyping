@@ -59,3 +59,6 @@ h1 span,#current b,.gold{color:var(--gold)}
 .word{display:inline-block;white-space:pre}
 .right{color:#f6f5f3}
 .wrong{color:var(--red);background:#f560701c;border-bottom:2px solid #ff787e}
+#caret{height:1.17em;width:3px;border-radius:2px;position:absolute;background:var(--gold);top:.275em;left:3px;animation:blink 1.2s ease-in-out infinite;pointer-events:none}
+@keyframes blink{0%,35%,100%{opacity:1}70%{opacity:.25}}
+.running #caret{animation:none}
