@@ -29,3 +29,10 @@ for(let x=-19;x<=19;x++)for(let y=-19;y<=19;y++){
  if(d<16.3)put(sun+x,43+y,mix('fffbd0','ffdc65',(y+6)/22));
 }
 for(let i=0;i<14;i++){let x=sun-36+rand()*63,y=46+rand()*11;rect(x,y,rand()*22,1,'ffd464')}
+function pine(x,y,h,c){
+ rect(x,y-h,1,h,c);
+ for(let i=2;i<h*.93;i++){
+ let w=Math.floor((1-(i%Math.ceil(h/5))/h*2)*i*.21+rand()*1.3);
+ rect(x-w,y-h+i,2*w+1,1,c);if(rand()<.55)put(x+w+1,y-h+i+1,c);if(rand()<.55)put(x-w-1,y-h+i+1,c)
+ }
+}
