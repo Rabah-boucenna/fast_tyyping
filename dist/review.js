@@ -62,3 +62,13 @@ function resume(){
  if(start&&!round.ended){start+=performance.now()-pausedAt;clockId=setInterval(update,80)}
  pausedAt=0;
 }
+function page(progress){
+ inProgress=progress;
+ if(progress)pause();else resume();
+ $('trainer').hidden=progress;$('history').hidden=!progress;
+ $(progress?'practice':'progress').removeAttribute('aria-current');
+ $(progress?'progress':'practice').setAttribute('aria-current','page');
+ if(progress)historyPage();else{position();resumeTyping()}
+}
+$('progress').onclick=()=>page(true);
+$('practice').onclick=$('brand').onclick=()=>page(false);
