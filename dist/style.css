@@ -105,3 +105,8 @@ h3{font-size:1.08rem;font-weight:650}
 #history .stats b{color:var(--gold)}
 .chart{width:100%;height:auto;overflow:visible;margin-top:12px}
 .chart text{fill:var(--muted);font:14px DM}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.94rem}
+th,td{padding:10px 0;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:500}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border:none}
