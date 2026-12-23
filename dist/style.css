@@ -15,3 +15,7 @@ header{border-bottom:1px solid #23252b}
 .top{height:74px;justify-content:space-between;position:relative}
 #brand{font-size:1.52rem;letter-spacing:-.06em;font-weight:760;color:var(--white);gap:.52rem}
 #brand img{width:36px}
+nav{position:absolute;inset:0 auto 0 50%;transform:translateX(-50%);gap:2.1rem}
+nav button{height:100%;position:relative;font-size:.98rem}
+nav button[aria-current]{color:var(--gold)}
+nav button[aria-current]:after{position:absolute;content:"";width:100%;bottom:-1px;height:2px;border-radius:2px;background:currentColor}
