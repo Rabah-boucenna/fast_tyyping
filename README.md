@@ -16,3 +16,12 @@ Speed is the number of correct characters remaining, including spaces, divided b
 
 Settings, performance and letter statistics are stored in localStorage for the current browser and site address. Clearing site data clears your history. The app sends no typing data to a server.
 
+## Development
+
+- dist/training.js contains the word bank, practice generator, scoring and mistake weighting.
+- dist/app.js handles keyboard input, timing, the virtual keyboard and local storage.
+- dist/review.js contains the results, history chart, settings and navigation.
+- dist/style.css and dist/index.html define the interface.
+- Run node test.cjs with Node.js to test the generator and scoring.
+- The summit illustration ships as a finished PNG. To regenerate it, install pngjs with npm install --no-save pngjs and run node landscape.cjs from this directory.
+- DM Sans and Roboto Mono are bundled with their license files in dist.
