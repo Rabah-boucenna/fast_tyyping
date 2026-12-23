@@ -18,3 +18,5 @@ for(let k=0;k<50;k++){
 }
 for(let i=0;i<12;i++)record(profile,errors,'course',2,true);
 assert.equal(rank(profile).length,0);
+assert.ok(generate('words',profile).length>2000);
+console.log("Keyflow tests passed");
