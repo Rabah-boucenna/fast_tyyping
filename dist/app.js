@@ -178,3 +178,13 @@ document.addEventListener('keydown',e=>{
    if(e.target!==entry)resumeTyping();type(e.key);
  }
 });
+entry.addEventListener('beforeinput',e=>{
+ if(e.cancelable)e.preventDefault();
+ if(e.inputType==='deleteContentBackward')type('Backspace');
+ else if(e.inputType==='insertText'&&e.data?.length===1)type(e.data);
+});
+entry.addEventListener('input',()=>entry.value='');
+for(let event of ['paste','drop'])entry.addEventListener(event,e=>e.preventDefault());
+window.addEventListener('resize',()=>requestAnimationFrame(position));
+document.fonts.ready.then(()=>position());
+$('hint').onclick=()=>entry.focus({preventScroll:true});
