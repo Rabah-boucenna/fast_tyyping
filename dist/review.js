@@ -36,3 +36,20 @@ function chart(history){
  points.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#ffca58"><title>'+values[i]+' WPM</title></circle>').join('')+
  '<text x="10" y="185">'+(history.length>15?'Round '+(history.length-15):'Start')+'</text><text x="'+(w-8)+'" y="185" text-anchor="end">Latest · '+values.at(-1)+' WPM</text></svg>';
 }
+function historyPage(){
+ const h=data.history,el=$('history');
+ if(!h.length){
+ el.innerHTML='<div class="panel"><h2>Your progress</h2><p>Starting at '+data.base+' WPM. Complete a round to see your speed chart, accuracy, and the keys that need practice.</p><button class="primary" id="begin">Start practicing</button></div>';
+ $('begin').onclick=()=>page(false);return
+ }
+ const average=Math.round(h.slice(-5).reduce((n,r)=>n+r.acc,0)/Math.min(5,h.length)*10)/10;
+ const today=h.filter(r=>dayString(new Date(r.at))===dayString(new Date())).reduce((s,r)=>s+r.duration,0);
+ const targets=Training.rank(data.profile).slice(0,7);
+ const date=d=>new Date(d).toLocaleDateString('en',{day:'numeric',month:'short'});
+ el.innerHTML='<div class="panel">'+summary([['Best WPM',Math.max(...h.map(r=>r.wpm))],['Avg. accuracy',average+'%'],['Today',Math.floor(today/60)+'m '+today%60+'s']])+'</div>'+
+ '<div class="panel"><h3>Speed over time</h3>'+chart(h)+'<p>The goal bar and average accuracy use up to five recent rounds. Speed counts five correct characters, including spaces, as one word.</p></div>'+
+ '<div class="panel"><h3>Keys and pairs to practice</h3>'+(targets.length?'<div class="chips">'+targets.map(t=>'<span class="chip">'+t+'</span>').join('')+'</div><button class="secondary" id="train">Practice these keys</button>':'<p>No recurring trouble spots right now. Adaptive will adjust as you type.</p>')+'</div>'+
+ '<div class="panel"><h3>Recent rounds</h3><table><thead><tr><th>Date</th><th>Mode</th><th>Time</th><th>WPM</th><th>Acc.</th></tr></thead><tbody>'+
+ h.slice(-12).reverse().map(r=>'<tr><td>'+date(r.at)+'</td><td>'+r.mode[0].toUpperCase()+r.mode.slice(1)+'</td><td>'+r.duration+'s</td><td>'+r.wpm+'</td><td>'+r.acc+'%</td></tr>').join('')+'</tbody></table></div>';
+ if(targets.length)$('train').onclick=()=>{data.mode='adaptive';save();startRound(targets);page(false)};
+}
