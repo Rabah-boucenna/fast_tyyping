@@ -1,0 +1,3 @@
+@font-face{font-family:DM;src:url(dm-sans-latin-wght-normal.woff2);font-weight:100 1000;font-display:swap}
+@font-face{font-family:Mono;src:url(roboto-mono-latin-wght-normal.woff2);font-weight:100 700;font-display:swap}
+:root{color-scheme:dark;--bg:#101114;--panel:#191b20;--line:#2a2d34;--muted:#a2a6b1;--gold:#ffca58;--red:#ff787e;--white:#f4f4f7;--mono:Mono,Consolas,monospace}
