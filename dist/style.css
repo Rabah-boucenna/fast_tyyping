@@ -89,3 +89,6 @@ h3{font-size:1.08rem;font-weight:650}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
 .stats b{font-weight:680;font-size:clamp(1.5rem,4vw,2.15rem);letter-spacing:-.04em;display:block}
 .stats span,small,p,li{color:var(--muted)}
+.chips{flex-wrap:wrap;gap:10px;margin:12px 0}
+.chip{border-radius:7px;padding:4px 10px;background:#ffffff0a;border:1px solid #ffffff0d;font-family:var(--mono);color:var(--gold)}
+.chip small{display:inline;font:400 .875rem DM}
