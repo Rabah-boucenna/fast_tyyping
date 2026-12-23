@@ -143,3 +143,28 @@ function update(){
  let t=(performance.now()-start)/1000;
  if(t>=data.duration)finish();else stats(t);
 }
+function canType(){return !inProgress&&!round.ended&&!document.querySelector('dialog[open]')}
+function resumeTyping(){if(canType()&&matchMedia('(pointer:fine)').matches)entry.focus({preventScroll:true})}
+function type(c){
+ if(!canType())return;
+ if(start&&performance.now()-start>=data.duration*1000){finish();return}
+ let i=round.pos,el=letters[i];
+ if(c==='Backspace'){
+   if(el.classList.contains('wrong'))el.className='';
+   else if(i>0){
+     el=letters[--round.pos];
+     if(el.classList.contains('right'))round.correct--;
+     el.className='';
+   }
+   update();position();guide();return;
+ }
+ if(c.length!==1)return;
+ if(!start){start=performance.now();clockId=setInterval(update,80);$('session').classList.add('running');hint()}
+ const ok=c===text[i];round.attempts++;if(ok)round.hits++;
+ Training.record(round.profile,round.errors,text,i,ok);
+ tick(ok);markKey(c,ok);el.className=ok?'right':'wrong';
+ if(ok)round.correct++;
+ if(ok||!data.strict)round.pos++;
+ if(round.pos===text.length){finish();return}
+ update();position();guide();
+}
