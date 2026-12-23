@@ -40,4 +40,32 @@ function learn(profile,key,correct){
  else if(n>.36)profile[key]=n*.84;
  else delete profile[key];
 }
+const drillWords=[...new Set([...words,...passages.join(' ').toLowerCase().match(/[a-z]+/g)])];
+function generate(mode,profile,focus=[],fresh=false){
+ let output=[];
+ if(mode==='quotes'){
+   let targeted=passages.filter(q=>focus.some(c=>q.includes(c)));
+   for(let i=0;i<52;i++){
+     let pool=(targeted.length&&i%2===0?targeted:passages);
+     output.push(pick(pool.filter(q=>!output.slice(-Math.min(7,pool.length-1)).includes(q)))||pick(pool));
+   }
+   return output.join(" ");
+ }
+ let targets=mode==='adaptive'?(focus.length?focus:rank(profile).slice(0,8)):[];
+ let pools=targets.map(key=>drillWords.filter(w=>key===' '?w.length<=3:w.includes(key)));
+ if(fresh&&!targets.length&&mode==='adaptive')output.push(...'the first step is to find your rhythm and keep a steady pace as you move from one word to the next let your hands relax and look ahead to the next line'.split(' '));
+ for(let i=0;i<600;i++){
+   let pool=words;
+   if(targets.length&&(i<targets.length||Math.random()<(focus.length ? .8 : .64))){
+     const k=i<targets.length?i:Math.floor(Math.random()**1.6*targets.length);
+     pool=pools[k].length?pools[k]:words.filter(w=>w.includes(targets[k].at(-1)));
+     if(!pool.length)pool=words;
+   }
+   let w=pick(pool);
+   for(let j=0;j<7&&output.slice(-7).includes(w);j++)w=pick(pool);
+   if(w===output.at(-1))w=pick(words.filter(v=>v!==w));
+   output.push(w);
+ }
+ return output.join(" ");
+}
 })();
