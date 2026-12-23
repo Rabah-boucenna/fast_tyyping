@@ -78,3 +78,9 @@ $('settings').onclick=()=>{
  for(let k of ['strict','keys'])$(k).checked=data[k];
  $('prefs').showModal();
 };
+$('preferences').onsubmit=e=>{
+ e.preventDefault();
+ data.base=+$('base').value;data.aim=+$('aim').value;data.date=$('date').value;
+ data.strict=$('strict').checked;data.keys=$('keys').checked;
+ save();goal();guide();if(inProgress)historyPage();$('prefs').close();
+};
