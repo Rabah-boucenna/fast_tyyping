@@ -52,3 +52,5 @@ function tick(good=true){
  gain.gain.exponentialRampToValueAtTime(.0001,t+(good?.042:.11));osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(t+.115);
  }catch{}
 }
+function sound(){iconButton($('sound'),data.sound?'sound':'mute',data.sound?'Mute key sounds':'Enable key sounds')}
+$('sound').onclick=()=>{data.sound=!data.sound;sound();save();tick();resumeTyping()};
