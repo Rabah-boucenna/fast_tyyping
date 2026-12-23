@@ -35,3 +35,7 @@ h1 span,#current b,.gold{color:var(--gold)}
 #current{font-weight:650}
 #deadline{gap:.4rem;color:#d7d6de;font-size:.875rem}
 #deadline svg{width:16px;height:16px}
+.config{justify-content:space-between;margin:27px 0 17px}
+.options{gap:.21rem}
+.options button{font-size:.96rem;min-height:40px;padding:0 16px}
+.options button[aria-pressed=true]{color:var(--gold);background:#ffca5817}
