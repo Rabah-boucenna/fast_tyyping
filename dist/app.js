@@ -133,3 +133,13 @@ function hint(){
  if(drill.length&&!start)msg='Practice '+drill.map(label).join(' · ')+' — start typing to begin';
  $('hint').innerHTML=icon(!start?'keyboard':'shine');$('hint').append(msg);
 }
+function stats(t){
+ const s=Training.metrics(round.correct,round.attempts,round.hits,t);
+ $('speed').textContent=t>=1?s.wpm:0;$('accuracy').textContent=s.acc+'%';$('clock').textContent=Math.max(0,Math.ceil(data.duration-t));
+ return s;
+}
+function update(){
+ if(!start||round.ended)return;
+ let t=(performance.now()-start)/1000;
+ if(t>=data.duration)finish();else stats(t);
+}
