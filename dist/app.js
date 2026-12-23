@@ -72,3 +72,13 @@ function keyboard(){
    $('board').append(line)
  }
 }
+function guide(){
+ $('guide').hidden=!data.keys||round.ended;$('toggleGuide').querySelector('span').textContent=data.keys?'Hide keyboard':'Show keyboard';
+ if($('guide').hidden)return;
+ $('board').querySelectorAll('.next').forEach(k=>k.classList.remove('next'));
+ let c=text[round.pos],key=c==='?'?'/':c.toLowerCase(),idx=groups.findIndex(g=>g.includes(key));
+ keys[key]?.classList.add('next');
+ let msg=c===' '?'Either thumb':fingers[idx]||'';
+ if(c!==key){let left=idx>=4;keys[left?'⇧':'rightShift'].classList.add('next');msg+=(left?' + left Shift':' + right Shift')}
+ $('finger').innerHTML=icon('hand')+msg;
+}
