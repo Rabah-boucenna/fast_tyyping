@@ -188,3 +188,11 @@ for(let event of ['paste','drop'])entry.addEventListener(event,e=>e.preventDefau
 window.addEventListener('resize',()=>requestAnimationFrame(position));
 document.fonts.ready.then(()=>position());
 $('hint').onclick=()=>entry.focus({preventScroll:true});
+function focusMode(value){
+ focused=value;document.body.classList.toggle('focus',value);
+ iconButton($('focus'),value?'exit':'focus',value?'Exit focus mode':'Focus mode');
+ position();
+}
+$('focus').onclick=()=>{focusMode(!focused);resumeTyping()};
+$('restart').onclick=()=>{startRound(drill);resumeTyping()};
+$('toggleGuide').onclick=()=>{data.keys=!data.keys;save();guide();resumeTyping()};
