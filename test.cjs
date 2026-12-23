@@ -16,3 +16,5 @@ for(let k=0;k<50;k++){
   assert.ok(generate('adaptive',{},[' ']).split(' ')[0].length<=3);
   assert.ok(generate('quotes',{},['?']).split('.')[0].includes('?'));
 }
+for(let i=0;i<12;i++)record(profile,errors,'course',2,true);
+assert.equal(rank(profile).length,0);
