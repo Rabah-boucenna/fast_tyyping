@@ -72,3 +72,9 @@ function page(progress){
 }
 $('progress').onclick=()=>page(true);
 $('practice').onclick=$('brand').onclick=()=>page(false);
+$('settings').onclick=()=>{
+ pause();
+ for(let k of ['base','aim','date'])$(k).value=data[k];
+ for(let k of ['strict','keys'])$(k).checked=data[k];
+ $('prefs').showModal();
+};
