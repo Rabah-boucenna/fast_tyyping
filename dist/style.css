@@ -1,3 +1,12 @@
 @font-face{font-family:DM;src:url(dm-sans-latin-wght-normal.woff2);font-weight:100 1000;font-display:swap}
 @font-face{font-family:Mono;src:url(roboto-mono-latin-wght-normal.woff2);font-weight:100 700;font-display:swap}
 :root{color-scheme:dark;--bg:#101114;--panel:#191b20;--line:#2a2d34;--muted:#a2a6b1;--gold:#ffca58;--red:#ff787e;--white:#f4f4f7;--mono:Mono,Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--white);font:1rem/1.5 DM,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{color:inherit;font:inherit}
+button{cursor:pointer;border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:.56rem;font-weight:550;padding:0;color:var(--muted);transition:color .15s,background .15s,box-shadow .15s;border-radius:8px}
+button:hover{color:white}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+svg{width:1.22rem;height:1.22rem;flex:none}
+.wrap{width:min(1060px,90%);margin:auto}
