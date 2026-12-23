@@ -53,3 +53,7 @@ h1 span,#current b,.gold{color:var(--gold)}
 .metrics #clock,.metrics>div:first-child span{font-size:1.27rem;font-weight:650;color:var(--gold)}
 .metrics .actions{margin-left:auto;margin-right:-6px}
 .metrics .actions svg{margin:0}
+#writer{position:relative;margin:26px -4px 22px;cursor:text}
+#viewport{position:relative;overflow:hidden;height:3lh;color:#9095a1;font:450 clamp(1.43rem,2.2vw,1.78rem)/1.72 var(--mono);letter-spacing:-.02em;word-spacing:.06em;padding:0 4px;user-select:none}
+#prompt{position:relative}
+.word{display:inline-block;white-space:pre}
