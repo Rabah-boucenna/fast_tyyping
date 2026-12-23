@@ -68,3 +68,14 @@ for(let i=0;i<120;i++){
 for(let i=0;i<90;i++){
  let x=486+rand()*65;pine(x,64+rand()*11,rand()*(x-475)*.78+4,'161925')
 }
+rect(467,15,1,28,'29202a');rect(467,14,2,2,'28222a');
+for(let i=1;i<18;i++){let dy=Math.round(Math.sin(i*.41)*1.4);rect(467+i,16-dy,1,10-Math.floor(i*.22),'ffbd31');rect(467+i,16-dy,1,2,'ffdd65');if(i>6&&i<11)rect(467+i,18-dy,1,6,'ef8e28')}
+for(let [x,y] of [[320,24],[329,20],[336,25],[413,32],[419,28]]){
+ rect(x,y,2,1,'462739');put(x+2,y+1,'462739');rect(x+3,y,2,1,'462739');put(x+5,y-1,'462739')
+}
+for(let x=0;x<315;x++)for(let y=0;y<H;y++){
+ let i=(y*W+x)*4,t=Math.min(1,Math.max(0,(x-96)/211));
+ put(x,y,mix("1b1e27",[...data.slice(i,i+3)],t*t*(3-2*t)))
+}
+fs.writeFileSync('dist/summit.png',PNG.sync.write(png));
+
