@@ -44,3 +44,12 @@ h1 span,#current b,.gold{color:var(--gold)}
 #times button{padding:0 .86rem;min-height:36px}
 .panel,dialog{background:var(--panel);border:1px solid var(--line);border-radius:18px}
 .panel{padding:25px 3.45%}
+.metrics{gap:0;height:33px;color:var(--muted)}
+.metrics>div:not(.actions){font-size:.94rem;height:22px;line-height:1;padding:0 1.55rem;border-left:1px solid #383b43;gap:.4rem}
+.metrics>div:first-child{padding:0 1.55rem 0 0;border:0;color:var(--gold);gap:0}
+.metrics svg{margin-right:.2rem;width:20px;height:20px}
+.metrics>div:first-child svg{margin-right:.55rem}
+.metrics b{font-size:1.26rem;font-weight:620;color:var(--white);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.metrics #clock,.metrics>div:first-child span{font-size:1.27rem;font-weight:650;color:var(--gold)}
+.metrics .actions{margin-left:auto;margin-right:-6px}
+.metrics .actions svg{margin:0}
