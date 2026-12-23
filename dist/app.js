@@ -82,3 +82,8 @@ function guide(){
  if(c!==key){let left=idx>=4;keys[left?'⇧':'rightShift'].classList.add('next');msg+=(left?' + left Shift':' + right Shift')}
  $('finger').innerHTML=icon('hand')+msg;
 }
+function markKey(c,ok){
+ let el=keys[c==='?'?'/':c.toLowerCase()];if(!el)return;
+ el.classList.remove('hit','missed');el.classList.add(ok?'hit':'missed');
+ clearTimeout(el.flash);el.flash=setTimeout(()=>el.classList.remove('hit','missed'),110)
+}
