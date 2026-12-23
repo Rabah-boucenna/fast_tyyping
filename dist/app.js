@@ -196,3 +196,13 @@ function focusMode(value){
 $('focus').onclick=()=>{focusMode(!focused);resumeTyping()};
 $('restart').onclick=()=>{startRound(drill);resumeTyping()};
 $('toggleGuide').onclick=()=>{data.keys=!data.keys;save();guide();resumeTyping()};
+$('modes').onclick=e=>{
+ const mode=e.target.closest('button')?.dataset.mode;
+ if(!mode||(mode===data.mode&&!drill.length))return;
+ data.mode=mode;save();startRound();resumeTyping();
+};
+$('times').onclick=e=>{
+ const duration=Number(e.target.closest('button')?.dataset.time);
+ if(!duration||duration===data.duration)return;
+ data.duration=duration;save();startRound(drill);resumeTyping();
+};
