@@ -57,3 +57,5 @@ h1 span,#current b,.gold{color:var(--gold)}
 #viewport{position:relative;overflow:hidden;height:3lh;color:#9095a1;font:450 clamp(1.43rem,2.2vw,1.78rem)/1.72 var(--mono);letter-spacing:-.02em;word-spacing:.06em;padding:0 4px;user-select:none}
 #prompt{position:relative}
 .word{display:inline-block;white-space:pre}
+.right{color:#f6f5f3}
+.wrong{color:var(--red);background:#f560701c;border-bottom:2px solid #ff787e}
