@@ -98,3 +98,10 @@ h3{font-size:1.08rem;font-weight:650}
 .primary:hover{background:#ffdb83;color:#161615}
 .secondary{background:#31333c;color:var(--white)}
 .secondary:hover{background:#43464f}
+#history>.panel,#history>h2{margin-top:24px}
+#history h3{margin-bottom:8px}
+#history p{margin:10px 0}
+#history .stats{margin:0}
+#history .stats b{color:var(--gold)}
+.chart{width:100%;height:auto;overflow:visible;margin-top:12px}
+.chart text{fill:var(--muted);font:14px DM}
