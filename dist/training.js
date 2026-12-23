@@ -30,4 +30,7 @@ const passages=[
 "Let's build something we can use every day, even if we only have ten minutes."
 ];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+function rank(profile){
+ return Object.keys(profile).filter(k=>profile[k]>.36).sort((a,b)=>profile[b]-profile[a]);
+}
 })();
