@@ -78,3 +78,6 @@ h1 span,#current b,.gold{color:var(--gold)}
 .key.missed{color:#fff;background:#b93e51}
 .key.space{width:45%;font:500 .88rem DM}
 .key.shift{width:12%}
+#finger{margin-top:19px}
+#extras{margin:18px auto 0;justify-content:center;gap:.65rem}
+#extras button{padding:7px 10px;font-size:.875rem}
