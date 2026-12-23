@@ -101,3 +101,17 @@ function startRound(targets=[],fresh=false){
  letters=[];promptEl.replaceChildren();visibleOffset=0;promptEl.style.top='0';
  appendWords();stats(0);hint();position();guide();
 }
+function appendWords(){
+ const end=text.indexOf(' ',letters.length+520);
+ const until=end===-1?text.length:end+1;
+ const fragment=document.createDocumentFragment();
+ while(letters.length<until){
+   let word=document.createElement('span');word.className='word';
+   while(letters.length<until){
+     let c=text[letters.length],span=document.createElement('span');
+     span.textContent=c;letters.push(span);word.append(span);if(c===' ')break;
+   }
+   fragment.append(word);
+ }
+ promptEl.append(fragment)
+}
