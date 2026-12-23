@@ -115,3 +115,15 @@ function appendWords(){
  }
  promptEl.append(fragment)
 }
+function position(){
+ if(!letters||round.ended||inProgress)return;
+ if(letters.length-round.pos<220&&letters.length<text.length)appendWords();
+ const current=letters[round.pos],top=current.offsetTop,line=current.offsetHeight;
+ const height=parseFloat(getComputedStyle(promptEl).lineHeight);
+ visibleOffset=Math.max(0,Math.round(top/height)-1)*height;
+ promptEl.style.top=-visibleOffset+'px';
+ $('caret').style.left=(current.offsetLeft+promptEl.offsetLeft-1.5)+'px';
+ $('caret').style.top=(top-visibleOffset+(line-$('caret').offsetHeight)/2)+'px';
+ const word=current.parentNode.textContent.trim();
+ if($('readword').textContent!==word)$('readword').textContent=word;
+}
