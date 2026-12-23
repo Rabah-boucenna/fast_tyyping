@@ -87,3 +87,7 @@ function markKey(c,ok){
  el.classList.remove('hit','missed');el.classList.add(ok?'hit':'missed');
  clearTimeout(el.flash);el.flash=setTimeout(()=>el.classList.remove('hit','missed'),110)
 }
+function selectControls(){
+ for(let el of $('modes').children)el.setAttribute('aria-pressed',el.dataset.mode===data.mode);
+ for(let el of $('times').querySelectorAll('button'))el.setAttribute('aria-pressed',+el.dataset.time===data.duration);
+}
