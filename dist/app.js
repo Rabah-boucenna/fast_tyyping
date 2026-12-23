@@ -1,0 +1,22 @@
+const $=id=>document.getElementById(id);
+const paths={
+ keyboard:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/>',
+ chart:'<path d="M4 20V10m7 10V4m7 16v-7" stroke-width="2.5"/>',
+ mute:'<path d="M11 4 5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6"/>',
+ sound:'<path d="M11 4 5 9H2v6h3l6 5zM15 8q4 4 0 8m3-11q7 7 0 14"/>',
+ settings:'<path d="M10 2h4l.7 2.5 2.1 1.2 2.6-.5 2 3.5-1.8 2v2.6l1.8 2-2 3.5-2.6-.5-2.1 1.2L14 22h-4l-.7-2.5-2.1-1.2-2.6.5-2-3.5 1.8-2v-2.6l-1.8-2 2-3.5 2.6.5 2.1-1.2z"/><circle cx="12" cy="12" r="3.4"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',
+ shine:'<path d="M10 3c1.3 7 2.5 8.5 9 10-6.5 1.2-7.7 2.6-9 9-1.2-6.4-2.7-7.8-9-9 6.3-1.5 7.8-3 9-10ZM19 2v6m3-3h-6"/>',
+ type:'<path d="M4 8V5h16v3M12 5v15m-4 0h8"/>',
+ quote:'<path d="M4 6h6v7q0 5-6 6l3-6H4zM15 6h6v7q0 5-6 6l3-6h-3z"/>',
+ timer:'<circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 4V2m0 12 3-3m3-3 2-2"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ speed:'<path d="M3 18a10 10 0 1 1 18 0H3ZM12 14l5-5M6 12h.6M10 8l.25.7"/><circle cx="12" cy="14" r="1"/>',
+ target:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/>',
+ restart:'<path d="M3 4v6h6M3.5 10a8.6 8.6 0 1 1 .9 6"/>',
+ focus:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/>',
+ exit:'<path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/>',
+ close:'<path d="M6 6l12 12M18 6 6 18"/>',
+ hand:'<path d="M8 12V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7c0 4-2 7-7 7-4 0-5-1-7-4l-3-5q0-3 3-1l2 2z"/>'
+};
