@@ -81,3 +81,5 @@ h1 span,#current b,.gold{color:var(--gold)}
 #finger{margin-top:19px}
 #extras{margin:18px auto 0;justify-content:center;gap:.65rem}
 #extras button{padding:7px 10px;font-size:.875rem}
+.focus header,.focus #goal,.focus .config,.focus #extras{display:none}
+.focus main{padding-top:12vh}
