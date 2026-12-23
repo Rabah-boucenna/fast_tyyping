@@ -19,3 +19,8 @@ nav{position:absolute;inset:0 auto 0 50%;transform:translateX(-50%);gap:2.1rem}
 nav button{height:100%;position:relative;font-size:.98rem}
 nav button[aria-current]{color:var(--gold)}
 nav button[aria-current]:after{position:absolute;content:"";width:100%;bottom:-1px;height:2px;border-radius:2px;background:currentColor}
+.actions{gap:.45rem}
+.icon{height:36px;width:36px}
+.icon:hover,#extras button:hover,.options button:hover{background:#ffffff0b}
+.icon svg{width:21px;height:21px}
+main.wrap{padding:30px 0}
