@@ -168,3 +168,13 @@ function type(c){
  if(round.pos===text.length){finish();return}
  update();position();guide();
 }
+document.addEventListener('keydown',e=>{
+ if(document.querySelector('dialog[open]')||inProgress||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='Escape'){e.preventDefault();startRound(drill);resumeTyping();return}
+ if(round.ended||e.isComposing||e.key==='Process'||e.key==='Unidentified')return;
+ if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
+ if(e.key==='Backspace'||e.key.length===1){
+   e.preventDefault();if(e.repeat&&e.key!=='Backspace')return;
+   if(e.target!==entry)resumeTyping();type(e.key);
+ }
+});
