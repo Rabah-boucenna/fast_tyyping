@@ -25,3 +25,8 @@ document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.datase
 function iconButton(el,name,title){
  el.innerHTML=icon(name);el.title=title;el.setAttribute('aria-label',title);
 }
+function dayString(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+const now=new Date(), key='keyflow-v1';
+let data={base:40,aim:100,date:dayString(new Date(now.getFullYear(),now.getMonth()+1,0)),strict:true,keys:true,sound:false,duration:30,mode:'adaptive',profile:{},history:[]};
+try{Object.assign(data,JSON.parse(localStorage.getItem(key)||'{}'))}catch{$('storageNotice').hidden=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{$('storageNotice').hidden=false}}
