@@ -83,3 +83,9 @@ h1 span,#current b,.gold{color:var(--gold)}
 #extras button{padding:7px 10px;font-size:.875rem}
 .focus header,.focus #goal,.focus .config,.focus #extras{display:none}
 .focus main{padding-top:12vh}
+#results{padding:28px 4%}
+h2{font-size:1.55rem;letter-spacing:-.035em}
+h3{font-size:1.08rem;font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
+.stats b{font-weight:680;font-size:clamp(1.5rem,4vw,2.15rem);letter-spacing:-.04em;display:block}
+.stats span,small,p,li{color:var(--muted)}
