@@ -42,3 +42,5 @@ h1 span,#current b,.gold{color:var(--gold)}
 #times{gap:.2rem}
 #times>svg{color:var(--muted);margin-right:.47rem}
 #times button{padding:0 .86rem;min-height:36px}
+.panel,dialog{background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.panel{padding:25px 3.45%}
