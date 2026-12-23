@@ -59,3 +59,16 @@ const entry=$('entry'),promptEl=$('prompt');
 const fingers=['Left pinky','Left ring finger','Left middle finger','Left index finger','Right index finger','Right middle finger','Right ring finger','Right pinky'];
 const groups=['qaz','wsx','edc','rfvtgb','yhnujm','ik,','ol.',"p;'/"];
 const keys={};
+function keyboard(){
+ $('board').replaceChildren();
+ for(let row of (data.mode==='quotes'?['qwertyuiop',"asdfghjkl;'",'⇧zxcvbnm,./⇧',' ']:['qwertyuiop','asdfghjkl','zxcvbnm',' '])){
+   let line=document.createElement('div');line.className='row';
+   for(let c of row){
+     const el=document.createElement('div');
+     el.textContent=c===' '?'Space':c.toUpperCase();
+     el.className='key'+(c===' '?' space':c==='⇧'?' shift':'fj'.includes(c)?' home':'');
+     keys[c==='⇧'&&line.childNodes.length?'rightShift':c]=el;line.append(el);
+   }
+   $('board').append(line)
+ }
+}
