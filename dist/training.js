@@ -68,4 +68,7 @@ function generate(mode,profile,focus=[],fresh=false){
  }
  return output.join(" ");
 }
+function metrics(correct,attempts,hits,seconds){
+ return {wpm:seconds>0?Math.round(correct*12/seconds):0,acc:attempts?Math.round(hits*1000/attempts)/10:100};
+}
 })();
