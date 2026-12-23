@@ -41,3 +41,14 @@ function goal(){
  $('remaining').textContent=speed>=data.aim?'Goal reached':days<0?'Goal date passed':days===0?'Last day':days+' day'+(days===1?'':'s')+' left';
  $('deadline').title='Goal date · '+data.date;
 }
+let audio;
+function tick(good=true){
+ if(!data.sound)return;
+ try{
+ audio??=new AudioContext();if(audio.state==='suspended')audio.resume();
+ const osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime;
+ osc.type=good?'sine':'triangle';osc.frequency.setValueAtTime(good?675:160,t);
+ osc.frequency.exponentialRampToValueAtTime(good?260:95,t+.035);gain.gain.setValueAtTime(.065,t);
+ gain.gain.exponentialRampToValueAtTime(.0001,t+(good?.042:.11));osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(t+.115);
+ }catch{}
+}
