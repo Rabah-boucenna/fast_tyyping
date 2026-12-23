@@ -53,3 +53,12 @@ function historyPage(){
  h.slice(-12).reverse().map(r=>'<tr><td>'+date(r.at)+'</td><td>'+r.mode[0].toUpperCase()+r.mode.slice(1)+'</td><td>'+r.duration+'s</td><td>'+r.wpm+'</td><td>'+r.acc+'%</td></tr>').join('')+'</tbody></table></div>';
  if(targets.length)$('train').onclick=()=>{data.mode='adaptive';save();startRound(targets);page(false)};
 }
+let pausedAt=0;
+function pause(){
+ if(!round.ended&&start&&!pausedAt){pausedAt=performance.now();clearInterval(clockId)}
+}
+function resume(){
+ if(!pausedAt||inProgress)return;
+ if(start&&!round.ended){start+=performance.now()-pausedAt;clockId=setInterval(update,80)}
+ pausedAt=0;
+}
