@@ -91,3 +91,13 @@ function selectControls(){
  for(let el of $('modes').children)el.setAttribute('aria-pressed',el.dataset.mode===data.mode);
  for(let el of $('times').querySelectorAll('button'))el.setAttribute('aria-pressed',+el.dataset.time===data.duration);
 }
+function startRound(targets=[],fresh=false){
+ clearInterval(clockId);start=0;drill=targets;
+ round={pos:0,attempts:0,correct:0,hits:0,errors:{},ended:false,profile:{...data.profile}};
+ $('results').hidden=true;$('session').hidden=false;
+ $('session').classList.remove('running');
+ entry.value='';selectControls();keyboard();
+ text=Training.generate(data.mode,data.profile,targets,fresh);
+ letters=[];promptEl.replaceChildren();visibleOffset=0;promptEl.style.top='0';
+ appendWords();stats(0);hint();position();guide();
+}
