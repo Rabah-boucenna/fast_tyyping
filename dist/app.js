@@ -20,3 +20,8 @@ const paths={
  close:'<path d="M6 6l12 12M18 6 6 18"/>',
  hand:'<path d="M8 12V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7c0 4-2 7-7 7-4 0-5-1-7-4l-3-5q0-3 3-1l2 2z"/>'
 };
+function icon(name){return '<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">'+paths[name]+'</svg>'}
+document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
+function iconButton(el,name,title){
+ el.innerHTML=icon(name);el.title=title;el.setAttribute('aria-label',title);
+}
