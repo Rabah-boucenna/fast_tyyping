@@ -10,3 +10,8 @@ button:hover{color:white}
 button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 svg{width:1.22rem;height:1.22rem;flex:none}
 .wrap{width:min(1060px,90%);margin:auto}
+header{border-bottom:1px solid #23252b}
+.top,nav,.actions,.options,.metrics,.metrics>div,.goal-info,#deadline,.config,.heading,#finger,#extras,.buttons,.fields,.chips{display:flex;align-items:center}
+.top{height:74px;justify-content:space-between;position:relative}
+#brand{font-size:1.52rem;letter-spacing:-.06em;font-weight:760;color:var(--white);gap:.52rem}
+#brand img{width:36px}
